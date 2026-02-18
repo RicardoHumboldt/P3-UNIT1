@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everyone 3 – Unit 1: It's Time to Get Up!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:#FFF8F0;color:#333;padding-top:52px;}
+
+/* NAV */
+.nav-bar{position:fixed;top:0;left:0;right:0;background:#2C2C3E;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;z-index:200;flex-wrap:wrap;}
+.nav-btn{background:white;border:none;border-radius:20px;padding:4px 12px;font-family:'Fredoka One',cursive;font-size:12px;cursor:pointer;transition:all .18s;}
+.nav-btn:hover{background:#FFD93D;transform:scale(1.07);}
+.print-btn{background:#2ECC71;color:white;border:none;border-radius:20px;padding:5px 14px;font-family:'Fredoka One',cursive;font-size:12px;cursor:pointer;}
+
+/* PAGES */
+.page{width:210mm;min-height:297mm;margin:12px auto;background:white;position:relative;overflow:hidden;page-break-after:always;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.13);}
+.page-header{padding:16px 22px 13px;display:flex;align-items:center;gap:12px;position:relative;}
+.page-header h1{font-family:'Fredoka One',cursive;font-size:24px;line-height:1.1;color:white;text-shadow:2px 2px 0 rgba(0,0,0,.15);}
+.header-sub{font-size:10px;font-weight:800;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:1px;}
+.header-icon{font-size:36px;}
+.page-num{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:'Fredoka One',cursive;font-size:26px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;}
+.p1 .page-header{background:linear-gradient(135deg,#FFD93D,#FF6B35);}
+.p1 .page-num{background:#E74C3C;}
+.p2 .page-header{background:linear-gradient(135deg,#9B59B6,#3498DB);}
+.p2 .page-num{background:#FF6B9D;}
+.p3 .page-header{background:linear-gradient(135deg,#1ABC9C,#3498DB);}
+.p3 .page-num{background:#FF6B35;}
+.p4 .page-header{background:linear-gradient(135deg,#FF6B9D,#9B59B6);}
+.p4 .page-num{background:#FFD93D;color:#333;}
+.p5 .page-header{background:linear-gradient(135deg,#FF6B35,#FF6B9D);}
+.p5 .page-num{background:#9B59B6;}
+.p6 .page-header{background:linear-gradient(135deg,#2ECC71,#1ABC9C);}
+.p6 .page-num{background:#E74C3C;}
+
+.page-body{padding:13px 20px 16px;}
+
+/* LABELS */
+.lbl{display:inline-flex;align-items:center;gap:5px;font-family:'Fredoka One',cursive;font-size:12px;padding:3px 11px;border-radius:20px;color:white;margin-bottom:7px;}
+.lbl-t{background:#3498DB;} .lbl-s{background:#2ECC71;} .lbl-g{background:#E74C3C;} .lbl-v{background:#9B59B6;} .lbl-l{background:#FF6B9D;}
+
+/* VOCAB CARDS */
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;}
+.vcard{border-radius:13px;padding:9px 7px;text-align:center;border:3px solid transparent;transition:transform .2s;cursor:pointer;}
+.vcard:hover{transform:scale(1.04);}
+.vcard .em{font-size:34px;display:block;margin-bottom:3px;}
+.vcard .ph{font-size:10px;font-weight:800;line-height:1.3;}
+
+/* BUBBLES */
+.bubble{position:relative;border-radius:16px;padding:6px 12px;font-weight:700;font-size:12px;display:inline-block;margin:3px;}
+.bubble::after{content:'';position:absolute;bottom:-10px;left:18px;border:7px solid transparent;}
+.by{background:#FFD93D;color:#333;} .by::after{border-top-color:#FFD93D;}
+.bb{background:#3498DB;color:white;} .bb::after{border-top-color:#3498DB;}
+.bp{background:#FF6B9D;color:white;} .bp::after{border-top-color:#FF6B9D;}
+.bo{background:#FF6B35;color:white;} .bo::after{border-top-color:#FF6B35;}
+
+/* EXERCISE BOX */
+.exbox{border-radius:13px;padding:11px 13px;margin-bottom:10px;}
+
+/* DRAGGABLE ITEMS */
+.drag-item{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;cursor:grab;user-select:none;border:2.5px solid rgba(0,0,0,.1);transition:all .15s;box-shadow:0 2px 6px rgba(0,0,0,.1);}
+.drag-item:active{cursor:grabbing;transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,.2);}
+.drag-item.dragging{opacity:.5;}
+.drop-zone{border:3px dashed #ccc;border-radius:12px;padding:7px 10px;min-height:40px;min-width:120px;display:flex;align-items:center;justify-content:center;transition:all .2s;background:rgba(255,255,255,.6);font-size:11px;color:#aaa;font-weight:700;}
+.drop-zone.drag-over{border-color:#3498DB;background:#E3F2FD;transform:scale(1.03);}
+.drop-zone.filled{border-color:#2ECC71;background:#E8F5E9;color:#333;}
+.drop-zone.correct{border-color:#2ECC71;background:#C8E6C9!important;animation:popIn .3s;}
+.drop-zone.wrong{border-color:#E74C3C;background:#FFCDD2!important;animation:shake .3s;}
+
+@keyframes popIn{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+
+/* FILL IN BLANKS */
+.blank-input{display:inline-block;width:80px;border:none;border-bottom:3px solid #9B59B6;background:transparent;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;text-align:center;outline:none;padding:1px 3px;color:#333;}
+.blank-input.correct{border-bottom-color:#2ECC71;background:#E8F5E9;border-radius:6px 6px 0 0;}
+.blank-input.wrong{border-bottom-color:#E74C3C;background:#FFEBEE;border-radius:6px 6px 0 0;}
+
+/* BUTTONS */
+.btn{border:none;border-radius:22px;padding:7px 18px;font-family:'Fredoka One',cursive;font-size:13px;cursor:pointer;transition:all .18s;box-shadow:0 3px 8px rgba(0,0,0,.15);}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.2);}
+.btn:active{transform:translateY(0);}
+.btn-blue{background:#3498DB;color:white;}
+.btn-green{background:#2ECC71;color:white;}
+.btn-orange{background:#FF6B35;color:white;}
+.btn-purple{background:#9B59B6;color:white;}
+.btn-red{background:#E74C3C;color:white;}
+.btn-yellow{background:#FFD93D;color:#333;}
+.btn-sm{padding:4px 12px;font-size:11px;}
+.speak-btn{background:transparent;border:none;cursor:pointer;font-size:20px;transition:transform .15s;padding:2px;}
+.speak-btn:hover{transform:scale(1.25);}
+
+/* FEEDBACK MSG */
+.feedback{font-family:'Fredoka One',cursive;font-size:14px;text-align:center;min-height:22px;margin-top:6px;transition:all .3s;}
+
+/* SCORE BADGE */
+.score-badge{background:linear-gradient(135deg,#9B59B6,#3498DB);color:white;border-radius:20px;padding:3px 12px;font-family:'Fredoka One',cursive;font-size:12px;}
+
+/* CLOCK INTERACTIVE */
+.clock-container{position:relative;display:inline-block;cursor:pointer;}
+.clock-svg{filter:drop-shadow(2px 3px 5px rgba(0,0,0,.15));}
+.clock-hand{transform-origin:50% 50%;transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+
+/* WORD BANK */
+.word-bank{display:flex;flex-wrap:wrap;gap:6px;background:white;border:3px dashed #9B59B6;border-radius:11px;padding:7px 11px;margin-bottom:9px;}
+
+/* ROUTINE CARD */
+.rcard{border-radius:11px;padding:7px;text-align:center;border:3px solid rgba(0,0,0,.07);}
+.rcard .ric{font-size:26px;}
+.rcard .rtm{font-size:9px;font-weight:800;color:white;background:rgba(0,0,0,.2);border-radius:7px;padding:1px 5px;margin:2px 0;display:inline-block;}
+.rcard .rtx{font-size:9px;font-weight:800;}
+
+/* BINGO */
+.bingo-cell{border:3px solid #999;border-radius:9px;height:52px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;text-align:center;padding:3px;cursor:pointer;transition:all .2s;background:white;user-select:none;}
+.bingo-cell:hover{transform:scale(1.05);}
+.bingo-cell.marked{background:#FFD93D;border-color:#FF6B35;transform:scale(.96);}
+.bingo-cell.bingo-free{background:#FF6B9D;color:white;font-family:'Fredoka One',cursive;cursor:default;}
+.bingo-cell.bingo-win{background:#2ECC71;color:white;border-color:#1a9d55;animation:popIn .4s;}
+
+/* TIMELINE */
+.timeline-bar{height:9px;background:linear-gradient(90deg,#FFD93D,#FF6B35,#FF6B9D,#9B59B6,#3498DB,#1ABC9C);border-radius:5px;margin:0 10px 12px;}
+
+/* ORDER EXERCISE */
+.order-item{display:flex;align-items:center;gap:8px;background:white;border:2.5px solid #ddd;border-radius:11px;padding:7px 10px;cursor:pointer;transition:all .2s;user-select:none;}
+.order-item:hover{border-color:#3498DB;background:#E3F2FD;}
+.order-item.selected-order{border-color:#9B59B6;background:#F3E5F5;}
+.order-badge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:13px;background:#ddd;color:#666;flex-shrink:0;transition:all .2s;}
+.order-item.placed .order-badge{background:#9B59B6;color:white;}
+.order-item.correct-order .order-badge{background:#2ECC71;color:white;}
+.order-item.wrong-order .order-badge{background:#E74C3C;color:white;}
+
+/* MATCH via click */
+.match-pic-btn{width:52px;height:52px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;border:3px solid transparent;transition:all .2s;user-select:none;}
+.match-pic-btn:hover{transform:scale(1.08);}
+.match-pic-btn.selected-match{border-color:#9B59B6;box-shadow:0 0 0 3px #9B59B6;}
+.match-pic-btn.matched{border-color:#2ECC71;background:#E8F5E9!important;}
+.match-text-btn{background:white;border:2.5px solid #ddd;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;user-select:none;}
+.match-text-btn:hover{border-color:#3498DB;background:#E3F2FD;}
+.match-text-btn.selected-match-t{border-color:#9B59B6;background:#F3E5F5;}
+.match-text-btn.matched-t{border-color:#2ECC71;background:#C8E6C9;}
+.match-text-btn.wrong-match{border-color:#E74C3C;background:#FFCDD2;animation:shake .3s;}
+
+/* STAR RATE */
+.star{font-size:22px;cursor:pointer;transition:transform .2s;display:inline-block;}
+.star:hover{transform:scale(1.3);}
+
+/* NEG TRANSFORM */
+.neg-input{width:100%;border:none;border-bottom:3px solid #E74C3C;background:transparent;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;outline:none;padding:2px 4px;color:#333;}
+.neg-input.correct{background:#E8F5E9;border-radius:5px 5px 0 0;border-bottom-color:#2ECC71;}
+.neg-input.wrong{background:#FFEBEE;border-radius:5px 5px 0 0;}
+
+/* CIRCLE GAME */
+.cg-student{border-radius:11px;padding:7px 5px;text-align:center;cursor:pointer;transition:all .2s;border:3px solid transparent;user-select:none;}
+.cg-student:hover{transform:scale(1.04);}
+.cg-student.circled{border-color:#E74C3C;background:#FFEBEE;}
+.cg-student.circle-correct{border-color:#2ECC71;background:#C8E6C9;}
+.cg-student.circle-wrong{border-color:#E74C3C;background:#FFCDD2;animation:shake .3s;}
+
+/* CHANT RHYTHM */
+.rbox{border-radius:8px;padding:5px 10px;font-family:'Fredoka One',cursive;font-size:13px;color:white;transition:all .25s;}
+
+/* INTERACTIVE CLOCK */
+.interactive-clock{cursor:crosshair;}
+
+/* WORLD TIME */
+.wcountry{border-radius:13px;padding:9px;text-align:center;border:3px solid rgba(0,0,0,.08);}
+
+/* STICKER SPOTS */
+.sticker-spot{width:38px;height:38px;border-radius:50%;border:2.5px dashed #ccc;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all .2s;background:white;}
+.sticker-spot:hover{transform:scale(1.1);border-color:#9B59B6;}
+.sticker-spot.stuck{border-style:solid;border-color:#2ECC71;animation:popIn .3s;}
+
+/* DRAW CANVAS */
+.draw-canvas{border:2.5px dashed #ccc;border-radius:11px;cursor:crosshair;display:block;}
+.draw-controls{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;align-items:center;}
+.color-dot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .18s;}
+.color-dot:hover,.color-dot.active-color{transform:scale(1.2);border-color:#333;}
+
+/* TEST INPUTS */
+.test-input{border:none;border-bottom:2.5px solid #aaa;background:transparent;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;outline:none;padding:1px 3px;width:100px;color:#333;}
+.test-input.correct{border-bottom-color:#2ECC71;}
+.test-input.wrong{border-bottom-color:#E74C3C;}
+
+@media print{
+  body{background:white;padding-top:0;}
+  .page{box-shadow:none;margin:0;border-radius:0;}
+  .no-print{display:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-bar no-print">
+  <a href="#p1"><button class="nav-btn">🌞 P1</button></a>
+  <a href="#p2"><button class="nav-btn">👄 P2</button></a>
+  <a href="#p3"><button class="nav-btn">🏠 P3</button></a>
+  <a href="#p4"><button class="nav-btn">🕒 P4</button></a>
+  <a href="#p5"><button class="nav-btn">💬 P5</button></a>
+  <a href="#p6"><button class="nav-btn">🌍 P6</button></a>
+  <button class="print-btn no-print" onclick="window.print()">🖨️ Print</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 1 — MORNING ROUTINES VOCABULARY
+══════════════════════════════════════════════════════════ -->
+<div class="page p1" id="p1">
+  <div class="page-header">
+    <span class="header-icon">🌞</span>
+    <div><div class="header-sub">Everyone 3 · Unit 1</div><h1>It's Time to Get Up!</h1></div>
+    <div class="page-num">1</div>
+  </div>
+
+  <div class="page-body">
+    <div class="lbl lbl-v">📚 Morning Routines Vocabulary</div>
+
+    <!-- VOCAB CARDS — clickable to hear -->
+    <div class="vocab-grid">
+      <div class="vcard" style="background:#FFF9C4;border-color:#FFD93D;" onclick="speak('I\'m late!')">
+        <span class="em">⏰</span><div class="ph" style="color:#E65100;">I'm late!</div>
+        <div class="bubble bo" style="font-size:9px;margin-top:4px;">I'm late!</div>
+      </div>
+      <div class="vcard" style="background:#FCE4EC;border-color:#FF6B9D;" onclick="speak('Hurry up!')">
+        <span class="em">🏃</span><div class="ph" style="color:#C2185B;">Hurry up!</div>
+        <div class="bubble bp" style="font-size:9px;margin-top:4px;">Hurry up!</div>
+      </div>
+      <div class="vcard" style="background:#E3F2FD;border-color:#3498DB;" onclick="speak('Take a shower')">
+        <span class="em">🚿</span><div class="ph" style="color:#1565C0;">Take a shower</div>
+        <div class="bubble bb" style="font-size:9px;margin-top:4px;">Brrr!</div>
+      </div>
+      <div class="vcard" style="background:#E8F5E9;border-color:#2ECC71;" onclick="speak('The water\'s cold!')">
+        <span class="em">🥶</span><div class="ph" style="color:#1B5E20;">The water's cold!</div>
+        <div class="bubble bb" style="font-size:9px;margin-top:4px;">Cold!</div>
+      </div>
+      <div class="vcard" style="background:#F3E5F5;border-color:#9B59B6;" onclick="speak('Walk to school')">
+        <span class="em">🎒</span><div class="ph" style="color:#4A148C;">Walk to school</div>
+        <div class="bubble by" style="font-size:9px;margin-top:4px;">Let's go!</div>
+      </div>
+      <div class="vcard" style="background:#FBE9E7;border-color:#FF6B35;" onclick="speak('Very late! Too late!')">
+        <span class="em">😱</span><div class="ph" style="color:#BF360C;">Very late / too late</div>
+        <div class="bubble bo" style="font-size:9px;margin-top:4px;">Oh no!</div>
+      </div>
+    </div>
+    <div style="font-size:9px;color:#aaa;text-align:center;margin-bottom:10px;">👆 Tap any card to hear the phrase!</div>
+
+    <!-- STICKER STRIP -->
+    <div style="display:flex;gap:7px;align-items:center;margin-bottom:10px;background:#FFF9C4;border-radius:11px;padding:7px 11px;">
+      <span style="font-size:10px;font-weight:800;color:#E65100;">✂️ Sticker strip:</span>
+      <span style="font-size:22px;">⏰</span><span style="font-size:22px;">🚿</span><span style="font-size:22px;">🎒</span><span style="font-size:22px;">🪥</span><span style="font-size:22px;">👟</span><span style="font-size:22px;">🏃</span>
+    </div>
+
+    <!-- EXERCISE 1: MATCH (click-to-match) -->
+    <div class="exbox" style="background:#E3F2FD;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-t" style="margin:0;">✅ With Teacher – Match the Picture!</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-blue btn-sm" onclick="checkMatch()">✔ Check</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetMatch()">↺ Reset</button>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#1565C0;margin-bottom:10px;">Click a picture 🖼 then click the correct sentence 📝</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <!-- LEFT: pics -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="match-pic-btn" id="mp0" style="background:#FFD93D;" data-id="0" onclick="selectPic(this)">⏰</div>
+          <div class="match-pic-btn" id="mp1" style="background:#FF6B9D;" data-id="1" onclick="selectPic(this)">🚿</div>
+          <div class="match-pic-btn" id="mp2" style="background:#2ECC71;" data-id="2" onclick="selectPic(this)">🎒</div>
+          <div class="match-pic-btn" id="mp3" style="background:#9B59B6;" data-id="3" onclick="selectPic(this)">🏃</div>
+        </div>
+        <!-- MIDDLE: connection lines -->
+        <canvas id="matchCanvas" width="60" height="200" style="flex-shrink:0;"></canvas>
+        <!-- RIGHT: sentences (shuffled) -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="match-text-btn" id="mt2" data-id="2" onclick="selectText(this)">🎒 Walk to school</div>
+          <div class="match-text-btn" id="mt0" data-id="0" onclick="selectText(this)">⏰ I'm late!</div>
+          <div class="match-text-btn" id="mt3" data-id="3" onclick="selectText(this)">🏃 Hurry up!</div>
+          <div class="match-text-btn" id="mt1" data-id="1" onclick="selectText(this)">🚿 Take a shower</div>
+        </div>
+      </div>
+      <div id="matchFeedback" class="feedback"></div>
+    </div>
+
+    <!-- EXERCISE 2: FILL IN BLANKS -->
+    <div class="exbox" style="background:#F3E5F5;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-s" style="margin:0;">✏️ Fill in the Blanks!</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-green btn-sm" onclick="checkFill1()">✔ Check</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetFill1()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="word-bank">
+        <span style="font-size:10px;font-weight:800;color:#9B59B6;margin-right:3px;">📦 Word Bank:</span>
+        <span style="background:#9B59B6;color:white;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer;" onclick="copyWord('late')">late</span>
+        <span style="background:#9B59B6;color:white;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer;" onclick="copyWord('up')">up</span>
+        <span style="background:#9B59B6;color:white;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer;" onclick="copyWord('cold')">cold</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;">
+          <span style="background:#FF6B35;color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:13px;flex-shrink:0;">1</span>
+          I'm <input class="blank-input" id="b1" placeholder="____" autocomplete="off"> !
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;">
+          <span style="background:#3498DB;color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:13px;flex-shrink:0;">2</span>
+          Hurry <input class="blank-input" id="b2" placeholder="____" autocomplete="off"> !
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;">
+          <span style="background:#2ECC71;color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:13px;flex-shrink:0;">3</span>
+          The water's <input class="blank-input" id="b3" placeholder="____" autocomplete="off"> !
+        </div>
+      </div>
+      <div id="fill1Feedback" class="feedback"></div>
+    </div>
+
+    <!-- GAME: Circle too-late students -->
+    <div class="exbox" style="background:#FFF9C4;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+        <div class="lbl lbl-g" style="margin:0;">🎲 Mini Game – Who is TOO Late?</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-orange btn-sm" onclick="checkCircle()">✔ Check</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetCircle()">↺ Reset</button>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#E65100;margin-bottom:8px;">Click on the students who are <strong>too late</strong> (after 9:00 AM) 🏫</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;" id="circleGame">
+        <div class="cg-student" style="background:#E8F5E9;" data-late="false" onclick="toggleStudent(this)">
+          <div style="font-size:28px;">😊</div><div style="font-size:16px;">🕗</div>
+          <div style="font-size:9px;font-weight:800;margin-top:2px;">7:00 AM<br>Early!</div>
+        </div>
+        <div class="cg-student" style="background:#FFF9C4;" data-late="false" onclick="toggleStudent(this)">
+          <div style="font-size:28px;">😬</div><div style="font-size:16px;">🕘</div>
+          <div style="font-size:9px;font-weight:800;margin-top:2px;">8:55 AM<br>Almost!</div>
+        </div>
+        <div class="cg-student" style="background:#FFEBEE;" data-late="true" onclick="toggleStudent(this)">
+          <div style="font-size:28px;">😱</div><div style="font-size:16px;">🕙</div>
+          <div style="font-size:9px;font-weight:800;margin-top:2px;">10:30 AM<br>Very late!</div>
+        </div>
+        <div class="cg-student" style="background:#E3F2FD;" data-late="false" onclick="toggleStudent(this)">
+          <div style="font-size:28px;">😎</div><div style="font-size:16px;">⏰</div>
+          <div style="font-size:9px;font-weight:800;margin-top:2px;">7:45 AM<br>On time!</div>
+        </div>
+      </div>
+      <div style="font-size:9px;color:#888;margin-top:5px;">💡 Students arriving after 9:00 AM are too late!</div>
+      <div id="circleFeedback" class="feedback"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 2 — PRONUNCIATION: EE SOUND
+══════════════════════════════════════════════════════════ -->
+<div class="page p2" id="p2">
+  <div class="page-header">
+    <span class="header-icon">👄</span>
+    <div><div class="header-sub">Phonics</div><h1>The "EE" Sound: /iː/</h1></div>
+    <div class="page-num">2</div>
+  </div>
+
+  <div class="page-body">
+    <div style="display:flex;gap:13px;margin-bottom:11px;align-items:stretch;">
+
+      <!-- LEFT: Pronunciation Guide -->
+      <div style="flex-shrink:0;width:182px;background:linear-gradient(160deg,#F3E5F5,#E8EAF6);border-radius:15px;padding:11px;border:3px solid #9B59B6;display:flex;flex-direction:column;gap:7px;">
+        <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#6A1B9A;text-align:center;">🔊 How to say /iː/</div>
+
+        <!-- STEP 1: Lips - CSS only, clear front view -->
+        <div style="background:white;border-radius:11px;padding:8px 9px;border-left:5px solid #9B59B6;">
+          <div style="font-family:'Fredoka One',cursive;font-size:11px;color:#9B59B6;margin-bottom:5px;">① Lips — wide smile 😁</div>
+          <!-- BIG clear lips drawn with CSS -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0;margin:4px 0 6px;">
+            <!-- Upper lip -->
+            <div style="width:110px;height:22px;position:relative;">
+              <div style="position:absolute;bottom:0;left:0;right:0;height:18px;background:#D32F2F;border-radius:55px 55px 0 0;"></div>
+              <!-- cupid's bow highlight -->
+              <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:22px;height:10px;background:#EF9A9A;border-radius:0 0 12px 12px;"></div>
+            </div>
+            <!-- Teeth gap (wide open smile) -->
+            <div style="width:96px;height:14px;background:#F5F5F5;border-left:3px solid #D32F2F;border-right:3px solid #D32F2F;display:flex;align-items:center;justify-content:center;gap:1px;overflow:hidden;">
+              <!-- 6 visible teeth -->
+              <div style="width:13px;height:12px;background:white;border-radius:0 0 4px 4px;border:1px solid #E0E0E0;"></div>
+              <div style="width:13px;height:12px;background:white;border-radius:0 0 4px 4px;border:1px solid #E0E0E0;"></div>
+              <div style="width:13px;height:12px;background:white;border-radius:0 0 4px 4px;border:1px solid #E0E0E0;"></div>
+              <div style="width:13px;height:12px;background:white;border-radius:0 0 4px 4px;border:1px solid #E0E0E0;"></div>
+              <div style="width:13px;height:12px;background:white;border-radius:0 0 4px 4px;border:1px solid #E0E0E0;"></div>
+              <div style="width:13px;height:12px;background:white;border-radius:0 0 4px 4px;border:1px solid #E0E0E0;"></div>
+            </div>
+            <!-- Lower lip -->
+            <div style="width:110px;height:18px;background:#EF9A9A;border-radius:0 0 55px 55px;border-top:none;"></div>
+            <!-- Smile corners -->
+            <div style="position:relative;width:110px;height:0;">
+              <div style="position:absolute;top:-38px;left:-8px;width:12px;height:30px;border-right:4px solid #D32F2F;border-radius:0 14px 14px 0;"></div>
+              <div style="position:absolute;top:-38px;right:-8px;width:12px;height:30px;border-left:4px solid #D32F2F;border-radius:14px 0 0 14px;"></div>
+            </div>
+          </div>
+          <div style="font-size:9px;font-weight:800;color:#555;text-align:center;">Stretch wide — like a BIG smile!</div>
+        </div>
+
+        <!-- STEP 2: Tongue cross-section -->
+        <div style="background:white;border-radius:11px;padding:7px 9px;border-left:5px solid #FF6B9D;">
+          <div style="font-family:'Fredoka One',cursive;font-size:11px;color:#AD1457;margin-bottom:4px;">② Tongue — HIGH &amp; forward 👅</div>
+          <svg viewBox="0 0 120 68" width="100%" style="display:block;">
+            <!-- Roof of mouth -->
+            <path d="M8,6 Q60,2 112,6 L112,26 Q60,22 8,26 Z" fill="#FFDDB3" stroke="#FF9800" stroke-width="1.5"/>
+            <path d="M12,8 Q60,4 108,8" fill="none" stroke="#FFB74D" stroke-width="1"/>
+            <!-- Lower jaw -->
+            <path d="M8,26 Q60,32 112,26 L112,56 Q60,60 8,56 Z" fill="#FFDDB3" stroke="#FF9800" stroke-width="1.5"/>
+            <!-- TONGUE — high and forward, clear pink shape -->
+            <path d="M10,51 Q32,47 56,34 Q74,26 96,28 Q110,30 112,40 Q104,43 88,41 Q64,39 42,47 Q26,52 10,51 Z" fill="#FF6B9D" stroke="#C2185B" stroke-width="1.5"/>
+            <!-- Tongue tip highlight -->
+            <ellipse cx="26" cy="43" rx="11" ry="5" fill="#FF8FAB" opacity="0.7"/>
+            <!-- Upper teeth -->
+            <rect x="6" y="8" width="9" height="12" rx="2" fill="white" stroke="#DDD" stroke-width="1"/>
+            <rect x="16" y="8" width="9" height="12" rx="2" fill="white" stroke="#DDD" stroke-width="1"/>
+            <rect x="26" y="8" width="9" height="12" rx="2" fill="white" stroke="#DDD" stroke-width="1"/>
+            <!-- Lower teeth -->
+            <rect x="6" y="26" width="9" height="10" rx="2" fill="white" stroke="#DDD" stroke-width="1"/>
+            <rect x="16" y="26" width="9" height="10" rx="2" fill="white" stroke="#DDD" stroke-width="1"/>
+            <rect x="26" y="26" width="9" height="10" rx="2" fill="white" stroke="#DDD" stroke-width="1"/>
+            <!-- Arrow: tongue UP+FORWARD -->
+            <defs><marker id="arrowP2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9B59B6"/></marker></defs>
+            <line x1="82" y1="46" x2="46" y2="30" stroke="#9B59B6" stroke-width="2" marker-end="url(#arrowP2)"/>
+            <text x="65" y="60" font-size="7.5" font-weight="bold" fill="#9B59B6">tongue → UP &amp; forward</text>
+          </svg>
+        </div>
+
+        <!-- STEP 3: Sound label -->
+        <div style="background:#9B59B6;border-radius:11px;padding:7px;text-align:center;">
+          <div style="font-family:'Fredoka One',cursive;font-size:26px;color:white;letter-spacing:4px;">/iː/</div>
+          <div style="font-size:9px;color:rgba(255,255,255,.9);font-weight:800;">LONG sound — stretch it!</div>
+          <div style="font-size:16px;margin-top:2px;letter-spacing:5px;color:#FFD93D;font-family:'Fredoka One',cursive;">eeeee</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: EE Words -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:7px;">
+        <div class="lbl lbl-v" style="margin-bottom:4px;">🔤 "EE" Words — tap 🔊 to hear!</div>
+
+        <div style="background:#E8F5E9;border-radius:13px;padding:9px 11px;border:3px solid #2ECC71;display:flex;align-items:center;gap:9px;">
+          <span style="font-size:28px;">😴</span>
+          <div style="flex:1;">
+            <div style="font-family:'Fredoka One',cursive;font-size:22px;color:#1B5E20;">sl<span style="background:#2ECC71;color:white;border-radius:5px;padding:0 3px;">ee</span>p</div>
+            <div style="font-size:10px;color:#666;font-weight:700;">/sliːp/ — I go to sleep at 9!</div>
+          </div>
+          <button class="speak-btn" onclick="speak('sleep')">🔊</button>
+        </div>
+
+        <div style="background:#E3F2FD;border-radius:13px;padding:9px 11px;border:3px solid #3498DB;display:flex;align-items:center;gap:9px;">
+          <span style="font-size:28px;">3️⃣</span>
+          <div style="flex:1;">
+            <div style="font-family:'Fredoka One',cursive;font-size:22px;color:#0D47A1;">thr<span style="background:#3498DB;color:white;border-radius:5px;padding:0 3px;">ee</span></div>
+            <div style="font-size:10px;color:#666;font-weight:700;">/θriː/ — Three sheep!</div>
+          </div>
+          <button class="speak-btn" onclick="speak('three')">🔊</button>
+        </div>
+
+        <div style="background:#FCE4EC;border-radius:13px;padding:9px 11px;border:3px solid #FF6B9D;display:flex;align-items:center;gap:9px;">
+          <span style="font-size:28px;">🦷</span>
+          <div style="flex:1;">
+            <div style="font-family:'Fredoka One',cursive;font-size:22px;color:#880E4F;">t<span style="background:#FF6B9D;color:white;border-radius:5px;padding:0 3px;">ee</span>th</div>
+            <div style="font-size:10px;color:#666;font-weight:700;">/tiːθ/ — Brush your teeth!</div>
+          </div>
+          <button class="speak-btn" onclick="speak('teeth')">🔊</button>
+        </div>
+
+        <!-- Tip -->
+        <div style="background:#FFF9C4;border-radius:11px;padding:7px 10px;border:2px solid #FFD93D;display:flex;gap:7px;align-items:center;">
+          <span style="font-size:20px;">💡</span>
+          <div style="font-size:10px;font-weight:700;color:#E65100;line-height:1.5;"><strong>EE</strong> also sounds like <span style="background:#FFD93D;border-radius:4px;padding:0 2px;">EA</span> in <em>team</em>, <em>eat</em>, <em>beach</em>!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANT -->
+    <div style="background:linear-gradient(135deg,#9B59B6,#3498DB);border-radius:15px;padding:11px 14px;margin-bottom:10px;text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:6px;">
+        <div class="lbl lbl-l" style="margin:0;">🎵 Chant — Clap the rhythm!</div>
+        <button class="btn btn-yellow btn-sm" onclick="playChant()">▶ Play</button>
+      </div>
+      <div style="font-family:'Fredoka One',cursive;font-size:19px;color:white;">"Three green sheep sleep!" 🐑🐑🐑</div>
+      <div style="display:flex;gap:6px;justify-content:center;margin-top:7px;" id="rhythmBoxes">
+        <div class="rbox" style="background:rgba(255,255,255,.28);">THREE</div>
+        <div class="rbox" style="background:rgba(255,255,255,.14);font-size:11px;font-weight:800;padding:5px 10px;">green</div>
+        <div class="rbox" style="background:rgba(255,255,255,.28);">SHEEP</div>
+        <div class="rbox" style="background:rgba(255,255,255,.28);">SLEEP!</div>
+      </div>
+    </div>
+
+    <!-- EE GAME -->
+    <div class="exbox" style="background:#E8F5E9;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+        <div class="lbl lbl-t" style="margin:0;">✅ Find all the /iː/ words!</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <div id="eeScore" class="score-badge">⭐ 0 / 4</div>
+          <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetEE()">↺ Reset</button>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#1B5E20;margin-bottom:7px;">👆 Click every word with the <span style="background:#2ECC71;color:white;border-radius:4px;padding:0 3px;">EE</span> sound! (4 to find!)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;" id="eeGame">
+        <span class="drag-item" style="background:#C8E6C9;" data-ee="true" onclick="pickEE(this)">sleep 😴</span>
+        <span class="drag-item" style="background:#FFF9C4;" data-ee="false" onclick="pickEE(this)">cat 🐱</span>
+        <span class="drag-item" style="background:#BBDEFB;" data-ee="true" onclick="pickEE(this)">three 3️⃣</span>
+        <span class="drag-item" style="background:#FCE4EC;" data-ee="false" onclick="pickEE(this)">big 🔴</span>
+        <span class="drag-item" style="background:#F8BBD9;" data-ee="true" onclick="pickEE(this)">teeth 🦷</span>
+        <span class="drag-item" style="background:#FBE9E7;" data-ee="false" onclick="pickEE(this)">run 🏃</span>
+        <span class="drag-item" style="background:#B2EBF2;" data-ee="true" onclick="pickEE(this)">green 🟢</span>
+        <span class="drag-item" style="background:#FFF3E0;" data-ee="false" onclick="pickEE(this)">hot ☀️</span>
+      </div>
+      <div id="eeMsg" class="feedback"></div>
+    </div>
+
+    <!-- WRITE OWN EE WORDS -->
+    <div class="exbox" style="background:#FFF9C4;margin-bottom:9px;">
+      <div class="lbl lbl-s" style="margin-bottom:7px;">✏️ Write 3 new "EE" words!</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;">
+        <div style="background:white;border:3px solid #FFD93D;border-radius:11px;padding:9px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:3px;">1️⃣</div>
+          <input type="text" id="ee_w1" placeholder="write here…" style="width:100%;border:none;border-bottom:3px solid #FFD93D;text-align:center;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;outline:none;padding:2px;background:transparent;color:#333;" oninput="checkEEInput(this)">
+          <div style="border:2px dashed #FFD93D;border-radius:8px;height:34px;margin-top:5px;"></div>
+        </div>
+        <div style="background:white;border:3px solid #FF6B9D;border-radius:11px;padding:9px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:3px;">2️⃣</div>
+          <input type="text" id="ee_w2" placeholder="write here…" style="width:100%;border:none;border-bottom:3px solid #FF6B9D;text-align:center;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;outline:none;padding:2px;background:transparent;color:#333;" oninput="checkEEInput(this)">
+          <div style="border:2px dashed #FF6B9D;border-radius:8px;height:34px;margin-top:5px;"></div>
+        </div>
+        <div style="background:white;border:3px solid #9B59B6;border-radius:11px;padding:9px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:3px;">3️⃣</div>
+          <input type="text" id="ee_w3" placeholder="write here…" style="width:100%;border:none;border-bottom:3px solid #9B59B6;text-align:center;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;outline:none;padding:2px;background:transparent;color:#333;" oninput="checkEEInput(this)">
+          <div style="border:2px dashed #9B59B6;border-radius:8px;height:34px;margin-top:5px;"></div>
+        </div>
+      </div>
+      <div id="eeWriteFeedback" class="feedback" style="font-size:12px;"></div>
+    </div>
+
+    <!-- STICKER strip -->
+    <div style="background:#F3E5F5;border-radius:11px;padding:7px 11px;display:flex;align-items:center;gap:9px;">
+      <div style="font-size:10px;font-weight:800;color:#9B59B6;">✂️ Stickers — click to collect when you say it right!</div>
+      <div style="display:flex;gap:5px;margin-left:auto;" id="stickerRow">
+        <div class="sticker-spot" onclick="collectSticker(this)">😄</div>
+        <div class="sticker-spot" onclick="collectSticker(this)">🗣️</div>
+        <div class="sticker-spot" onclick="collectSticker(this)">⭐</div>
+        <div class="sticker-spot" onclick="collectSticker(this)">🏆</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 3 — DAILY ROUTINES
+══════════════════════════════════════════════════════════ -->
+<div class="page p3" id="p3">
+  <div class="page-header">
+    <span class="header-icon">🏠</span>
+    <div><div class="header-sub">Vocabulary</div><h1>Daily Routines</h1></div>
+    <div class="page-num">3</div>
+  </div>
+  <div class="page-body">
+
+    <!-- Timeline -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px;">
+      <div style="font-size:10px;font-weight:800;color:#555;white-space:nowrap;">🌅 Morning</div>
+      <div class="timeline-bar" style="flex:1;margin:0;"></div>
+      <div style="font-size:10px;font-weight:800;color:#555;white-space:nowrap;">🌙 Night</div>
+    </div>
+
+    <!-- Routine cards — clickable to hear -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+      <div class="rcard" style="background:#FFF9C4;" onclick="speak('get up')"><div class="ric">⏰</div><div class="rtm" style="background:#FF6B35;">6:30 AM</div><div class="rtx" style="color:#E65100;">get up</div></div>
+      <div class="rcard" style="background:#E3F2FD;" onclick="speak('take a shower')"><div class="ric">🚿</div><div class="rtm" style="background:#3498DB;">7:00 AM</div><div class="rtx" style="color:#0D47A1;">take a shower</div></div>
+      <div class="rcard" style="background:#E8F5E9;" onclick="speak('have breakfast')"><div class="ric">🥣</div><div class="rtm" style="background:#2ECC71;">7:30 AM</div><div class="rtx" style="color:#1B5E20;">have breakfast</div></div>
+      <div class="rcard" style="background:#FCE4EC;" onclick="speak('brush your teeth')"><div class="ric">🦷</div><div class="rtm" style="background:#FF6B9D;">7:45 AM</div><div class="rtx" style="color:#880E4F;">brush your teeth</div></div>
+      <div class="rcard" style="background:#F3E5F5;" onclick="speak('go to school')"><div class="ric">🏫</div><div class="rtm" style="background:#9B59B6;">8:00 AM</div><div class="rtx" style="color:#4A148C;">go to school</div></div>
+      <div class="rcard" style="background:#FBE9E7;" onclick="speak('do homework')"><div class="ric">📚</div><div class="rtm" style="background:#FF6B35;">4:00 PM</div><div class="rtx" style="color:#BF360C;">do homework</div></div>
+      <div class="rcard" style="background:#E0F7FA;" onclick="speak('read a book')"><div class="ric">📖</div><div class="rtm" style="background:#1ABC9C;">6:00 PM</div><div class="rtx" style="color:#004D40;">read a book</div></div>
+      <div class="rcard" style="background:#FFF3E0;" onclick="speak('watch TV')"><div class="ric">📺</div><div class="rtm" style="background:#FF9800;">7:00 PM</div><div class="rtx" style="color:#E65100;">watch TV</div></div>
+      <div class="rcard" style="background:#E8EAF6;" onclick="speak('go to sleep')"><div class="ric">😴</div><div class="rtm" style="background:#5C6BC0;">9:00 PM</div><div class="rtx" style="color:#1A237E;">go to sleep</div></div>
+    </div>
+    <div style="font-size:9px;color:#aaa;text-align:center;margin-bottom:10px;">👆 Tap any card to hear it!</div>
+
+    <!-- ORDER EXERCISE -->
+    <div class="exbox" style="background:#E3F2FD;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-t" style="margin:0;">🎯 With Teacher – Put in Order!</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-blue btn-sm" onclick="checkOrder()">✔ Check</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetOrder()">↺ Reset</button>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#1565C0;margin-bottom:8px;">Click the routines in the correct order from 1 to 6 ⬇</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;" id="orderGame">
+        <div class="order-item" data-correct="4" onclick="clickOrder(this)"><div class="order-badge" id="ob0">?</div><span style="font-size:11px;font-weight:700;">📺 watch TV</span></div>
+        <div class="order-item" data-correct="1" onclick="clickOrder(this)"><div class="order-badge" id="ob1">?</div><span style="font-size:11px;font-weight:700;">⏰ get up</span></div>
+        <div class="order-item" data-correct="3" onclick="clickOrder(this)"><div class="order-badge" id="ob2">?</div><span style="font-size:11px;font-weight:700;">🦷 brush teeth</span></div>
+        <div class="order-item" data-correct="6" onclick="clickOrder(this)"><div class="order-badge" id="ob3">?</div><span style="font-size:11px;font-weight:700;">😴 go to sleep</span></div>
+        <div class="order-item" data-correct="2" onclick="clickOrder(this)"><div class="order-badge" id="ob4">?</div><span style="font-size:11px;font-weight:700;">🥣 have breakfast</span></div>
+        <div class="order-item" data-correct="5" onclick="clickOrder(this)"><div class="order-badge" id="ob5">?</div><span style="font-size:11px;font-weight:700;">🏫 go to school</span></div>
+      </div>
+      <div id="orderFeedback" class="feedback"></div>
+    </div>
+
+    <!-- DRAW + STICKER -->
+    <div style="display:flex;gap:10px;">
+      <div style="flex:1;background:#FFF9C4;border-radius:13px;padding:11px;">
+        <div class="lbl lbl-s" style="margin-bottom:6px;">✏️ Draw Your Routine!</div>
+        <canvas id="drawCanvas" class="draw-canvas" width="300" height="90" style="width:100%;"></canvas>
+        <div class="draw-controls">
+          <button class="btn btn-sm" style="background:#E74C3C;color:white;" onclick="clearDraw()">🗑 Clear</button>
+          <div class="color-dot active-color" style="background:#333;" data-color="#333" onclick="setColor(this)"></div>
+          <div class="color-dot" style="background:#E74C3C;" data-color="#E74C3C" onclick="setColor(this)"></div>
+          <div class="color-dot" style="background:#3498DB;" data-color="#3498DB" onclick="setColor(this)"></div>
+          <div class="color-dot" style="background:#2ECC71;" data-color="#2ECC71" onclick="setColor(this)"></div>
+          <div class="color-dot" style="background:#FF6B35;" data-color="#FF6B35" onclick="setColor(this)"></div>
+          <input type="range" min="1" max="12" value="3" id="brushSize" style="width:60px;" title="Brush size">
+        </div>
+      </div>
+      <div style="width:120px;background:linear-gradient(135deg,#FCE4EC,#F3E5F5);border-radius:13px;padding:10px;text-align:center;border:3px dashed #FF6B9D;">
+        <div style="font-family:'Fredoka One',cursive;font-size:10px;color:#880E4F;margin-bottom:6px;">🎨 My Stickers!</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;" id="myStickerGrid">
+          <div class="sticker-spot" style="width:100%;border-radius:9px;" onclick="toggleStickerGrid(this)">⭐</div>
+          <div class="sticker-spot" style="width:100%;border-radius:9px;" onclick="toggleStickerGrid(this)">🌟</div>
+          <div class="sticker-spot" style="width:100%;border-radius:9px;" onclick="toggleStickerGrid(this)">🎉</div>
+          <div class="sticker-spot" style="width:100%;border-radius:9px;" onclick="toggleStickerGrid(this)">🏆</div>
+        </div>
+        <div style="font-size:8px;color:#888;margin-top:5px;">✂️ Click to stick!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 4 — WHAT TIME IS IT?
+══════════════════════════════════════════════════════════ -->
+<div class="page p4" id="p4">
+  <div class="page-header">
+    <span class="header-icon">🕒</span>
+    <div><div class="header-sub">Telling Time</div><h1>What Time Is It?</h1></div>
+    <div class="page-num">4</div>
+  </div>
+  <div class="page-body">
+
+    <!-- Count by 5s -->
+    <div style="background:#F3E5F5;border-radius:13px;padding:9px 11px;margin-bottom:11px;">
+      <div class="lbl lbl-v" style="margin-bottom:6px;">🔢 Count by 5s – Minutes!</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+        <div style="background:#9B59B6;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">5</div>
+        <div style="background:#FF6B9D;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">10</div>
+        <div style="background:#FF6B35;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">15</div>
+        <div style="background:#FFD93D;color:#333;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">20</div>
+        <div style="background:#2ECC71;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">25</div>
+        <div style="background:#3498DB;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">30 ★</div>
+        <div style="background:#1ABC9C;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">35</div>
+        <div style="background:#9B59B6;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">40</div>
+        <div style="background:#E74C3C;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">45</div>
+        <div style="background:#FF6B9D;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">50</div>
+        <div style="background:#FF6B35;color:white;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">55</div>
+        <div style="background:#FFD93D;color:#333;border-radius:7px;padding:4px 7px;font-family:'Fredoka One',cursive;font-size:12px;">60=00</div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE CLOCKS (click to change time) -->
+    <div class="lbl lbl-v" style="margin-bottom:8px;">🕐 Interactive Clocks — click to see the time!</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:11px;">
+      <div style="text-align:center;background:#FFF9C4;border-radius:13px;padding:9px;border:3px solid #FFD93D;">
+        <svg id="clock1" class="interactive-clock clock-svg" width="95" height="95" viewBox="0 0 100 100" onclick="cycleTime(1)">
+          <circle cx="50" cy="50" r="46" fill="white" stroke="#FFD93D" stroke-width="5"/>
+          <text x="46" y="17" font-size="8" font-weight="bold" fill="#555">12</text>
+          <text x="83" y="53" font-size="8" font-weight="bold" fill="#555">3</text>
+          <text x="46" y="89" font-size="8" font-weight="bold" fill="#555">6</text>
+          <text x="8" y="53" font-size="8" font-weight="bold" fill="#555">9</text>
+          <g id="ticks1"></g>
+          <line id="hhand1" x1="50" y1="50" x2="80" y2="50" stroke="#FF6B35" stroke-width="5" stroke-linecap="round"/>
+          <line id="mhand1" x1="50" y1="50" x2="50" y2="18" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3.5" fill="#333"/>
+        </svg>
+        <div id="clockLabel1" class="bubble by" style="font-size:11px;margin:5px auto;display:inline-block;">It's three o'clock.</div>
+        <div style="font-size:9px;color:#888;font-weight:700;">👆 Click to change!</div>
+      </div>
+      <div style="text-align:center;background:#FCE4EC;border-radius:13px;padding:9px;border:3px solid #FF6B9D;">
+        <svg id="clock2" class="interactive-clock clock-svg" width="95" height="95" viewBox="0 0 100 100" onclick="cycleTime(2)">
+          <circle cx="50" cy="50" r="46" fill="white" stroke="#FF6B9D" stroke-width="5"/>
+          <text x="46" y="17" font-size="8" font-weight="bold" fill="#555">12</text>
+          <text x="83" y="53" font-size="8" font-weight="bold" fill="#555">3</text>
+          <text x="46" y="89" font-size="8" font-weight="bold" fill="#555">6</text>
+          <text x="8" y="53" font-size="8" font-weight="bold" fill="#555">9</text>
+          <line id="hhand2" x1="50" y1="50" x2="27" y2="73" stroke="#FF6B35" stroke-width="5" stroke-linecap="round"/>
+          <line id="mhand2" x1="50" y1="50" x2="50" y2="18" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3.5" fill="#333"/>
+        </svg>
+        <div id="clockLabel2" class="bubble bp" style="font-size:11px;margin:5px auto;display:inline-block;">It's seven o'clock.</div>
+        <div style="font-size:9px;color:#888;font-weight:700;">👆 Click to change!</div>
+      </div>
+      <div style="text-align:center;background:#E3F2FD;border-radius:13px;padding:9px;border:3px solid #3498DB;">
+        <svg id="clock3" class="interactive-clock clock-svg" width="95" height="95" viewBox="0 0 100 100" onclick="cycleTime(3)">
+          <circle cx="50" cy="50" r="46" fill="white" stroke="#3498DB" stroke-width="5"/>
+          <text x="46" y="17" font-size="8" font-weight="bold" fill="#555">12</text>
+          <text x="83" y="53" font-size="8" font-weight="bold" fill="#555">3</text>
+          <text x="46" y="89" font-size="8" font-weight="bold" fill="#555">6</text>
+          <text x="8" y="53" font-size="8" font-weight="bold" fill="#555">9</text>
+          <line id="hhand3" x1="50" y1="50" x2="68" y2="63" stroke="#FF6B35" stroke-width="5" stroke-linecap="round"/>
+          <line id="mhand3" x1="50" y1="50" x2="50" y2="82" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3.5" fill="#333"/>
+        </svg>
+        <div id="clockLabel3" class="bubble bb" style="font-size:11px;margin:5px auto;display:inline-block;">It's two thirty.</div>
+        <div style="font-size:9px;color:#888;font-weight:700;">👆 Click to change!</div>
+      </div>
+    </div>
+
+    <!-- DRAW HANDS -->
+    <div class="exbox" style="background:#E8F5E9;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-t" style="margin:0;">🕒 Draw the Hands!</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-green btn-sm" onclick="checkDrawClocks()">✔ Check</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetDrawClocks()">↺ Reset</button>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#1B5E20;margin-bottom:7px;">Type the time shown on each clock!</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <div style="text-align:center;">
+          <svg width="72" height="72" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="white" stroke="#2ECC71" stroke-width="5"/>
+            <text x="46" y="17" font-size="8" font-weight="bold" fill="#555">12</text>
+            <text x="83" y="53" font-size="8" font-weight="bold" fill="#555">3</text>
+            <text x="46" y="89" font-size="8" font-weight="bold" fill="#555">6</text>
+            <text x="8" y="53" font-size="8" font-weight="bold" fill="#555">9</text>
+            <!-- 5:00 -->
+            <line x1="50" y1="50" x2="37" y2="74" stroke="#FF6B35" stroke-width="5" stroke-linecap="round"/>
+            <line x1="50" y1="50" x2="50" y2="18" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="3" fill="#333"/>
+          </svg>
+          <input type="text" id="dc1" class="test-input" placeholder="e.g. 5:00" style="width:80px;margin-top:4px;" autocomplete="off">
+        </div>
+        <div style="text-align:center;">
+          <svg width="72" height="72" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="white" stroke="#2ECC71" stroke-width="5"/>
+            <text x="46" y="17" font-size="8" font-weight="bold" fill="#555">12</text>
+            <text x="83" y="53" font-size="8" font-weight="bold" fill="#555">3</text>
+            <text x="46" y="89" font-size="8" font-weight="bold" fill="#555">6</text>
+            <text x="8" y="53" font-size="8" font-weight="bold" fill="#555">9</text>
+            <!-- 9:30 -->
+            <line x1="50" y1="50" x2="23" y2="35" stroke="#FF6B35" stroke-width="5" stroke-linecap="round"/>
+            <line x1="50" y1="50" x2="50" y2="82" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="3" fill="#333"/>
+          </svg>
+          <input type="text" id="dc2" class="test-input" placeholder="e.g. 9:30" style="width:80px;margin-top:4px;" autocomplete="off">
+        </div>
+        <div style="text-align:center;">
+          <svg width="72" height="72" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="white" stroke="#2ECC71" stroke-width="5"/>
+            <text x="46" y="17" font-size="8" font-weight="bold" fill="#555">12</text>
+            <text x="83" y="53" font-size="8" font-weight="bold" fill="#555">3</text>
+            <text x="46" y="89" font-size="8" font-weight="bold" fill="#555">6</text>
+            <text x="8" y="53" font-size="8" font-weight="bold" fill="#555">9</text>
+            <!-- 11:00 -->
+            <line x1="50" y1="50" x2="24" y2="25" stroke="#FF6B35" stroke-width="5" stroke-linecap="round"/>
+            <line x1="50" y1="50" x2="50" y2="18" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="3" fill="#333"/>
+          </svg>
+          <input type="text" id="dc3" class="test-input" placeholder="e.g. 11:00" style="width:80px;margin-top:4px;" autocomplete="off">
+        </div>
+      </div>
+      <div id="drawClockFeedback" class="feedback"></div>
+    </div>
+
+    <!-- BINGO -->
+    <div class="exbox" style="background:#FBE9E7;">
+      <div class="lbl lbl-g" style="margin-bottom:6px;">🎲 Time Bingo!</div>
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#BF360C;margin-bottom:7px;">Click times your teacher calls! 3 in a row = BINGO! 🏆</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:190px;" id="bingoGrid">
+            <div class="bingo-cell" onclick="markBingo(this)">🕔<br>4:00</div>
+            <div class="bingo-cell" onclick="markBingo(this)">🕖<br>6:30</div>
+            <div class="bingo-cell" onclick="markBingo(this)">🕘<br>8:00</div>
+            <div class="bingo-cell" onclick="markBingo(this)">🕙<br>9:00</div>
+            <div class="bingo-cell bingo-free">FREE<br>⭐</div>
+            <div class="bingo-cell" onclick="markBingo(this)">🕑<br>2:30</div>
+            <div class="bingo-cell" onclick="markBingo(this)">🕛<br>12:00</div>
+            <div class="bingo-cell" onclick="markBingo(this)">🕠<br>5:30</div>
+            <div class="bingo-cell" onclick="markBingo(this)">🕗<br>7:00</div>
+          </div>
+          <button class="btn btn-sm btn-red" style="margin-top:6px;" onclick="resetBingo()">↺ New Game</button>
+        </div>
+        <div style="flex:1;background:white;border-radius:11px;padding:9px;border:2px dashed #FF6B35;min-width:120px;">
+          <div style="font-family:'Fredoka One',cursive;font-size:11px;color:#E65100;margin-bottom:5px;">✏️ Write what you hear!</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;">1. <input type="text" style="flex:1;border:none;border-bottom:2px solid #FF6B35;outline:none;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;background:transparent;"></div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;">2. <input type="text" style="flex:1;border:none;border-bottom:2px solid #FF6B35;outline:none;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;background:transparent;"></div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;">3. <input type="text" style="flex:1;border:none;border-bottom:2px solid #FF6B35;outline:none;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;background:transparent;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 5 — GRAMMAR: WHAT TIME DO YOU…?
+══════════════════════════════════════════════════════════ -->
+<div class="page p5" id="p5">
+  <div class="page-header">
+    <span class="header-icon">💬</span>
+    <div><div class="header-sub">Grammar</div><h1>What Time Do You…?</h1></div>
+    <div class="page-num">5</div>
+  </div>
+  <div class="page-body">
+
+    <!-- PATTERN BOX -->
+    <div style="background:linear-gradient(135deg,#FF6B35,#FF6B9D);border-radius:15px;padding:11px 13px;margin-bottom:11px;color:white;">
+      <div style="font-family:'Fredoka One',cursive;font-size:13px;margin-bottom:7px;">❓ Ask:</div>
+      <div style="background:rgba(255,255,255,.22);border-radius:9px;padding:7px 11px;font-size:13px;font-weight:800;margin-bottom:5px;">
+        What time <span style="background:white;color:#FF6B35;border-radius:5px;padding:0 5px;">do you</span> <span style="background:#FFD93D;color:#333;border-radius:5px;padding:0 5px;">get up</span> ?
+      </div>
+      <div style="font-family:'Fredoka One',cursive;font-size:13px;margin-bottom:5px;margin-top:7px;">✅ Answer:</div>
+      <div style="background:rgba(255,255,255,.22);border-radius:9px;padding:7px 11px;font-size:13px;font-weight:800;">
+        I <span style="background:white;color:#FF6B35;border-radius:5px;padding:0 5px;">get up</span> at <span style="background:#FFD93D;color:#333;border-radius:5px;padding:0 5px;">7:00 AM</span> .
+        <button class="speak-btn" onclick="speak('I get up at seven o clock')" style="margin-left:5px;">🔊</button>
+      </div>
+    </div>
+
+    <!-- PAIR WORK DIALOGUE -->
+    <div style="background:#FFF9C4;border-radius:13px;padding:11px;margin-bottom:10px;border:3px solid #FFD93D;">
+      <div class="lbl lbl-t" style="margin-bottom:8px;">💬 Pair Work – Read the dialogue!</div>
+      <div style="display:flex;align-items:flex-end;gap:9px;margin-bottom:10px;">
+        <div style="background:#3498DB;color:white;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👦</div>
+        <div style="background:#3498DB;color:white;border-radius:15px;padding:7px 11px;font-size:12px;font-weight:700;position:relative;">
+          What time do you get up?
+          <button class="speak-btn" onclick="speak('What time do you get up?')" style="margin-left:4px;font-size:14px;">🔊</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:row-reverse;align-items:flex-end;gap:9px;margin-bottom:10px;">
+        <div style="background:#FF6B9D;color:white;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👧</div>
+        <div style="background:#FF6B9D;color:white;border-radius:15px;padding:7px 11px;font-size:12px;font-weight:700;">
+          I get up at seven o'clock!
+          <button class="speak-btn" onclick="speak('I get up at seven o clock!')" style="margin-left:4px;font-size:14px;">🔊</button>
+        </div>
+      </div>
+      <!-- Fill your own times -->
+      <div style="background:white;border-radius:10px;padding:9px;">
+        <div style="font-size:11px;font-weight:700;color:#E65100;margin-bottom:7px;">✏️ Now YOU answer! Write your times:</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;">
+            <span style="background:#FF6B35;color:white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Fredoka One',cursive;flex-shrink:0;">1</span>
+            I get up at <input type="text" id="gr1" placeholder="e.g. 7:00 AM" class="blank-input" style="width:100px;" autocomplete="off">
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;">
+            <span style="background:#3498DB;color:white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Fredoka One',cursive;flex-shrink:0;">2</span>
+            I take a shower at <input type="text" id="gr2" placeholder="time" class="blank-input" style="width:80px;" autocomplete="off">
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;">
+            <span style="background:#2ECC71;color:white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Fredoka One',cursive;flex-shrink:0;">3</span>
+            I go to school at <input type="text" id="gr3" placeholder="time" class="blank-input" style="width:80px;" autocomplete="off">
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-orange btn-sm" onclick="speakMyAnswers()">🔊 Hear my answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DON'T SECTION -->
+    <div style="background:#FFEBEE;border-radius:13px;padding:11px;border:3px solid #E74C3C;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;">
+        <div style="background:#E74C3C;color:white;border-radius:9px;padding:3px 10px;font-family:'Fredoka One',cursive;font-size:15px;">DON'T ✗</div>
+        <div style="font-size:12px;font-weight:700;color:#C62828;">Use DON'T for negative commands!</div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:8px 10px;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;font-weight:800;">
+          🪑 Sit down.
+          <span style="color:#E74C3C;font-size:16px;">→</span>
+          <span style="background:#E74C3C;color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;">✗</span>
+          <span style="color:#E74C3C;">Don't sit down!</span>
+          <button class="speak-btn" onclick="speak(\"Don't sit down!\")" style="font-size:14px;">🔊</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;">
+          📖 Open the book.
+          <span style="color:#E74C3C;font-size:16px;">→</span>
+          <span style="background:#E74C3C;color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;">✗</span>
+          <span style="color:#E74C3C;">Don't open the book!</span>
+          <button class="speak-btn" onclick="speak(\"Don't open the book!\")" style="font-size:14px;">🔊</button>
+        </div>
+      </div>
+      <!-- Transform exercise -->
+      <div style="background:white;border-radius:10px;padding:8px 10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:7px;">
+          <div style="font-size:11px;font-weight:700;color:#C62828;">✏️ Transform to negative! (add Don't)</div>
+          <div style="display:flex;gap:5px;">
+            <button class="btn btn-red btn-sm" onclick="checkNeg()">✔ Check</button>
+            <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetNeg()">↺ Reset</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;">
+            <span>📺 Watch TV.</span><span style="color:#E74C3C;">→</span>
+            <input type="text" id="neg1" class="neg-input" placeholder="Don't …" autocomplete="off">
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;">
+            <span>🏃 Run fast.</span><span style="color:#E74C3C;">→</span>
+            <input type="text" id="neg2" class="neg-input" placeholder="Don't …" autocomplete="off">
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;">
+            <span>😴 Go to sleep.</span><span style="color:#E74C3C;">→</span>
+            <input type="text" id="neg3" class="neg-input" placeholder="Don't …" autocomplete="off">
+          </div>
+        </div>
+        <div id="negFeedback" class="feedback"></div>
+      </div>
+    </div>
+
+    <!-- STAR RATE -->
+    <div style="text-align:center;padding:8px;background:#F3E5F5;border-radius:11px;">
+      <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#9B59B6;margin-bottom:4px;">⭐ How did I do today?</div>
+      <div id="myStars">
+        <span class="star" onclick="rateStar(1)">⭐</span>
+        <span class="star" onclick="rateStar(2)">⭐</span>
+        <span class="star" onclick="rateStar(3)">⭐</span>
+        <span class="star" onclick="rateStar(4)">⭐</span>
+        <span class="star" onclick="rateStar(5)">⭐</span>
+      </div>
+      <div id="starMsg" style="font-size:12px;font-weight:700;color:#9B59B6;margin-top:3px;min-height:18px;"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 6 — WORLD CLOCKS + MINI TEST
+══════════════════════════════════════════════════════════ -->
+<div class="page p6" id="p6">
+  <div class="page-header">
+    <span class="header-icon">🌍</span>
+    <div><div class="header-sub">World Clocks + Final Test</div><h1>Time Around the World + Test!</h1></div>
+    <div class="page-num">6</div>
+  </div>
+  <div class="page-body">
+
+    <!-- WORLD CLOCKS -->
+    <div class="lbl lbl-v" style="margin-bottom:7px;">🌍 If it's 7:00 AM in Bolivia 🇧🇴, what time is it?</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;">
+      <div class="wcountry" style="background:#FFF9C4;">
+        <div style="font-size:28px;">🇯🇵</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#E65100;">Japan</div>
+        <div style="font-size:9px;color:#888;font-weight:700;">+13 hours</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#FF6B35;margin:3px 0;">8:00 PM</div>
+        <button class="btn btn-yellow btn-sm" onclick="speak('In Japan it is eight PM')">🔊</button>
+      </div>
+      <div class="wcountry" style="background:#E3F2FD;">
+        <div style="font-size:28px;">🇺🇸</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#0D47A1;">USA (NY)</div>
+        <div style="font-size:9px;color:#888;font-weight:700;">+1 hour</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#3498DB;margin:3px 0;">8:00 AM</div>
+        <button class="btn btn-blue btn-sm" onclick="speak('In USA it is eight AM')">🔊</button>
+      </div>
+      <div class="wcountry" style="background:#E8F5E9;">
+        <div style="font-size:28px;">🇧🇷</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#1B5E20;">Brazil</div>
+        <div style="font-size:9px;color:#888;font-weight:700;">+2 hours</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#2ECC71;margin:3px 0;">9:00 AM</div>
+        <button class="btn btn-green btn-sm" onclick="speak('In Brazil it is nine AM')">🔊</button>
+      </div>
+      <div class="wcountry" style="background:#FCE4EC;">
+        <div style="font-size:28px;">🇬🇧</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#880E4F;">UK</div>
+        <div style="font-size:9px;color:#888;font-weight:700;">+5 hours</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#FF6B9D;margin:3px 0;">12:00 PM</div>
+        <button class="btn btn-sm" style="background:#FF6B9D;color:white;" onclick="speak('In UK it is twelve PM')">🔊</button>
+      </div>
+    </div>
+
+    <!-- MATH PUZZLE -->
+    <div style="background:#F3E5F5;border-radius:11px;padding:9px 11px;margin-bottom:10px;border:3px solid #9B59B6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div style="font-size:11px;font-weight:700;color:#4A148C;flex:1;">
+        🧮 <strong>Time Math!</strong> It's <span style="color:#FF6B35;">7:00 AM</span> in Bolivia 🇧🇴 — Brazil is <span style="color:#2ECC71;">+2 hours</span>. What time is it in Brazil?
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;">
+        <input type="text" id="mathAns" class="blank-input" placeholder="answer" style="width:80px;" autocomplete="off">
+        <button class="btn btn-purple btn-sm" onclick="checkMath()">✔ Check</button>
+      </div>
+      <div id="mathFeedback" style="font-family:'Fredoka One',cursive;font-size:12px;min-height:18px;width:100%;"></div>
+    </div>
+
+    <!-- MINI FINAL TEST -->
+    <div style="background:linear-gradient(135deg,#FFD93D,#FF6B35);border-radius:15px;padding:3px;">
+      <div style="background:white;border-radius:13px;padding:11px;">
+        <div style="text-align:center;margin-bottom:9px;">
+          <div style="font-family:'Fredoka One',cursive;font-size:18px;color:#FF6B35;">🌟 Mini Final Test! 🌟</div>
+          <div style="font-size:10px;color:#888;font-weight:700;">Show what you know!</div>
+        </div>
+
+        <!-- A: Vocabulary -->
+        <div style="background:#E8F5E9;border-radius:11px;padding:9px;margin-bottom:7px;">
+          <div style="font-family:'Fredoka One',cursive;font-size:11px;color:#1B5E20;margin-bottom:5px;">🅐 Vocabulary</div>
+          <div class="word-bank" style="border-color:#2ECC71;margin-bottom:7px;">
+            <span style="font-size:10px;font-weight:800;color:#2ECC71;">📦</span>
+            <span style="background:#2ECC71;color:white;border-radius:15px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer;" onclick="copyWord('shower')">shower</span>
+            <span style="background:#2ECC71;color:white;border-radius:15px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer;" onclick="copyWord('school')">school</span>
+            <span style="background:#2ECC71;color:white;border-radius:15px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer;" onclick="copyWord('late')">late</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;">
+            <div>1. I take a <input type="text" id="t1" class="blank-input" placeholder="____" autocomplete="off"> every morning.</div>
+            <div>2. I walk to <input type="text" id="t2" class="blank-input" placeholder="____" autocomplete="off"> at 8 AM.</div>
+            <div>3. Oh no! I'm <input type="text" id="t3" class="blank-input" placeholder="____" autocomplete="off"> !</div>
+          </div>
+        </div>
+
+        <!-- B: Pronunciation -->
+        <div style="background:#E3F2FD;border-radius:11px;padding:9px;margin-bottom:7px;">
+          <div style="font-family:'Fredoka One',cursive;font-size:11px;color:#0D47A1;margin-bottom:5px;">🅑 Circle the /iː/ words!</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;" id="testEE">
+            <span class="drag-item" style="background:#E3F2FD;cursor:pointer;" data-ee="true" onclick="toggleTestEE(this)">sleep</span>
+            <span class="drag-item" style="background:#FFF9C4;cursor:pointer;" data-ee="false" onclick="toggleTestEE(this)">cat</span>
+            <span class="drag-item" style="background:#E3F2FD;cursor:pointer;" data-ee="true" onclick="toggleTestEE(this)">teeth</span>
+            <span class="drag-item" style="background:#FFF9C4;cursor:pointer;" data-ee="false" onclick="toggleTestEE(this)">big</span>
+            <span class="drag-item" style="background:#E3F2FD;cursor:pointer;" data-ee="true" onclick="toggleTestEE(this)">three</span>
+            <span class="drag-item" style="background:#FFF9C4;cursor:pointer;" data-ee="false" onclick="toggleTestEE(this)">dog</span>
+          </div>
+        </div>
+
+        <!-- C: Grammar -->
+        <div style="background:#FFF9C4;border-radius:11px;padding:9px;margin-bottom:7px;">
+          <div style="font-family:'Fredoka One',cursive;font-size:11px;color:#E65100;margin-bottom:5px;">🅒 Grammar</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;">
+            <div>1. <input type="text" id="t4" class="blank-input" placeholder="What time…" style="width:120px;" autocomplete="off"> do you get up?</div>
+            <div>2. I go to school <input type="text" id="t5" class="blank-input" placeholder="at/in" style="width:60px;" autocomplete="off"> 8 o'clock.</div>
+            <div>3. <input type="text" id="t6" class="blank-input" placeholder="Don't/Do" style="width:80px;" autocomplete="off"> sit down! (negative)</div>
+          </div>
+        </div>
+
+        <!-- CHECK ALL + SCORE -->
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;gap:7px;">
+            <button class="btn btn-orange" onclick="checkFinalTest()">✔ Check All Answers</button>
+            <button class="btn btn-sm" style="background:#ddd;color:#333;" onclick="resetFinalTest()">↺ Reset</button>
+          </div>
+          <div style="text-align:center;">
+            <div id="finalScore" style="background:linear-gradient(135deg,#FFD93D,#FF6B35);border-radius:50%;width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;color:white;box-shadow:0 4px 12px rgba(0,0,0,.2);font-size:11px;">
+              <div id="finalScoreNum" style="font-size:24px;line-height:1;">--</div>
+              <div>/ 9</div>
+            </div>
+            <div style="font-size:9px;font-weight:700;color:#888;margin-top:2px;">My Score!</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Fredoka One',cursive;font-size:10px;color:#2ECC71;margin-bottom:3px;">Teacher's Stamp:</div>
+            <div style="width:55px;height:55px;border:3px dashed #2ECC71;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;" onclick="this.textContent=this.textContent==='🏆'?'✅':'🏆'">🏆</div>
+          </div>
+        </div>
+        <div id="finalFeedback" class="feedback" style="margin-top:7px;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+// ─────────────────────────────────────────────────────────
+// SPEECH
+// ─────────────────────────────────────────────────────────
+function speak(text, rate) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = rate || 0.82; u.pitch = 1.1;
+  speechSynthesis.speak(u);
+}
+
+// Copy word into focused input
+let lastFocusedInput = null;
+document.addEventListener('focusin', e => { if (e.target.tagName === 'INPUT') lastFocusedInput = e.target; });
+function copyWord(w) {
+  if (lastFocusedInput) { lastFocusedInput.value = w; lastFocusedInput.focus(); }
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 1: MATCH
+// ─────────────────────────────────────────────────────────
+let selectedPic = null, selectedText = null;
+const matchPairs = {}; // picId -> textId
+
+function selectPic(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-pic-btn').forEach(e => e.classList.remove('selected-match'));
+  selectedPic = el;
+  el.classList.add('selected-match');
+  tryMatch();
+}
+function selectText(el) {
+  if (el.classList.contains('matched-t')) return;
+  document.querySelectorAll('.match-text-btn').forEach(e => e.classList.remove('selected-match-t'));
+  selectedText = el;
+  el.classList.add('selected-match-t');
+  tryMatch();
+}
+function tryMatch() {
+  if (!selectedPic || !selectedText) return;
+  const pid = selectedPic.dataset.id;
+  const tid = selectedText.dataset.id;
+  if (pid === tid) {
+    selectedPic.classList.remove('selected-match');
+    selectedText.classList.remove('selected-match-t');
+    selectedPic.classList.add('matched');
+    selectedText.classList.add('matched-t');
+    matchPairs[pid] = tid;
+    speak(['I\'m late!','Take a shower','Walk to school','Hurry up!'][+pid], 0.85);
+  } else {
+    selectedText.classList.add('wrong-match');
+    setTimeout(() => selectedText.classList.remove('wrong-match','selected-match-t'), 600);
+    selectedText = null;
+  }
+  selectedPic = null; selectedText = null;
+  document.querySelectorAll('.match-pic-btn').forEach(e => e.classList.remove('selected-match'));
+  document.querySelectorAll('.match-text-btn').forEach(e => e.classList.remove('selected-match-t'));
+}
+function checkMatch() {
+  const total = 4, correct = Object.keys(matchPairs).length;
+  const fb = document.getElementById('matchFeedback');
+  if (correct === total) { fb.textContent = '🎉 Perfect! All matches correct!'; fb.style.color = '#2E7D32'; speak('Perfect! All matches are correct!'); }
+  else { fb.textContent = `👍 ${correct} / ${total} matched. Keep going!`; fb.style.color = '#1565C0'; }
+}
+function resetMatch() {
+  for (const k in matchPairs) delete matchPairs[k];
+  selectedPic = null; selectedText = null;
+  document.querySelectorAll('.match-pic-btn').forEach(e => e.className = 'match-pic-btn');
+  document.querySelectorAll('.match-text-btn').forEach(e => e.className = 'match-text-btn');
+  document.getElementById('matchFeedback').textContent = '';
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 1: FILL IN BLANKS
+// ─────────────────────────────────────────────────────────
+function checkFill1() {
+  const answers = [{id:'b1',ans:'late'},{id:'b2',ans:'up'},{id:'b3',ans:'cold'}];
+  let score = 0;
+  answers.forEach(({id,ans}) => {
+    const el = document.getElementById(id);
+    const val = el.value.trim().toLowerCase();
+    el.classList.remove('correct','wrong');
+    if (val === ans) { el.classList.add('correct'); score++; }
+    else if (val) { el.classList.add('wrong'); }
+  });
+  const fb = document.getElementById('fill1Feedback');
+  if (score === 3) { fb.textContent = '🎉 Excellent! All correct!'; fb.style.color = '#2E7D32'; speak('Excellent! All correct!'); }
+  else if (score > 0) { fb.textContent = `👍 ${score}/3 correct! Check the others.`; fb.style.color = '#1565C0'; }
+  else { fb.textContent = '🤔 Try again! Use the word bank.'; fb.style.color = '#C62828'; }
+}
+function resetFill1() {
+  ['b1','b2','b3'].forEach(id => { const el = document.getElementById(id); el.value=''; el.classList.remove('correct','wrong'); });
+  document.getElementById('fill1Feedback').textContent = '';
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 1: CIRCLE GAME
+// ─────────────────────────────────────────────────────────
+function toggleStudent(el) {
+  el.classList.toggle('circled');
+}
+function checkCircle() {
+  const students = document.querySelectorAll('#circleGame .cg-student');
+  let correct = 0;
+  students.forEach(s => {
+    const isLate = s.dataset.late === 'true';
+    const isCircled = s.classList.contains('circled');
+    s.classList.remove('circle-correct','circle-wrong','circled');
+    if (isLate && isCircled) { s.classList.add('circle-correct'); correct++; }
+    else if (!isLate && isCircled) { s.classList.add('circle-wrong'); }
+    else if (isLate && !isCircled) { s.style.border = '3px dashed #E74C3C'; }
+  });
+  const fb = document.getElementById('circleFeedback');
+  const lateCount = [...students].filter(s => s.dataset.late === 'true').length;
+  if (correct === lateCount) { fb.textContent = '🎉 Great! You found all the late students!'; fb.style.color = '#2E7D32'; speak('Great! Correct!'); }
+  else { fb.textContent = `${correct}/${lateCount} late students found. Try again!`; fb.style.color = '#C62828'; }
+}
+function resetCircle() {
+  document.querySelectorAll('#circleGame .cg-student').forEach(s => {
+    s.className = 'cg-student'; s.style.border = '3px solid transparent';
+  });
+  document.getElementById('circleFeedback').textContent = '';
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 2: CHANT
+// ─────────────────────────────────────────────────────────
+function playChant() {
+  const words = ['Three','green','sheep','sleep'];
+  const boxes = document.querySelectorAll('#rhythmBoxes .rbox');
+  const delays = [0, 550, 1100, 1700];
+  const dur = [500, 480, 560, 950];
+  words.forEach((w, i) => {
+    setTimeout(() => {
+      boxes[i].style.transform = 'scale(1.22)';
+      boxes[i].style.background = 'rgba(255,255,255,.6)';
+      boxes[i].style.color = '#333';
+      speak(w, 0.75);
+      setTimeout(() => {
+        boxes[i].style.transform = 'scale(1)';
+        boxes[i].style.background = i===1 ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.28)';
+        boxes[i].style.color = 'white';
+      }, dur[i]);
+    }, delays[i]);
+  });
+}
+
+// PAGE 2: EE GAME
+let eeFound = 0;
+function pickEE(el) {
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  const correct = el.dataset.ee === 'true';
+  if (correct) {
+    eeFound++;
+    el.style.background = '#A5D6A7'; el.style.border = '3px solid #2E7D32'; el.style.color = '#1B5E20';
+    el.innerHTML = '✅ ' + el.innerHTML;
+    speak(el.textContent.split(' ')[1] || el.textContent);
+  } else {
+    el.style.background = '#FFCDD2'; el.style.border = '3px solid #C62828'; el.style.color = '#B71C1C';
+    el.innerHTML = '❌ ' + el.innerHTML;
+  }
+  document.getElementById('eeScore').textContent = '⭐ ' + eeFound + ' / 4';
+  const msg = document.getElementById('eeMsg');
+  if (eeFound === 4) { msg.textContent = '🎉 Amazing! All /iː/ words found!'; msg.style.color='#2E7D32'; speak('Amazing!'); }
+  else if (!correct) { msg.textContent = "🤔 That doesn't have the EE sound. Try again!"; msg.style.color='#C62828'; }
+  else { msg.textContent = '👍 Correct! Keep going!'; msg.style.color='#1565C0'; }
+}
+function resetEE() {
+  eeFound = 0;
+  document.getElementById('eeScore').textContent = '⭐ 0 / 4';
+  document.getElementById('eeMsg').textContent = '';
+  const bgs = {sleep:'#C8E6C9',cat:'#FFF9C4',three:'#BBDEFB',big:'#FCE4EC',teeth:'#F8BBD9',run:'#FBE9E7',green:'#B2EBF2',hot:'#FFF3E0'};
+  document.querySelectorAll('#eeGame .drag-item').forEach(el => {
+    delete el.dataset.done;
+    el.style.border = '2.5px solid rgba(0,0,0,.1)'; el.style.color = '';
+    el.innerHTML = el.innerHTML.replace(/^[✅❌]\s*/,'');
+    const w = el.textContent.trim().split(' ')[0];
+    if (bgs[w]) el.style.background = bgs[w];
+  });
+}
+function checkEEInput(el) {
+  const val = el.value.trim().toLowerCase();
+  const eeWords = ['sleep','three','teeth','green','free','tree','feel','meet','feet','see','bee','fee','keep','deep','week','feed','need','seed','weed','reed','peel','heel','reel','feel','steel','wheel','queen','screen','street','sheep','sweet','tweet'];
+  if (val.length > 1) {
+    el.style.borderBottomColor = eeWords.includes(val) ? '#2ECC71' : '#FF9800';
+  }
+  const w1 = document.getElementById('ee_w1').value.trim().toLowerCase();
+  const w2 = document.getElementById('ee_w2').value.trim().toLowerCase();
+  const w3 = document.getElementById('ee_w3').value.trim().toLowerCase();
+  const fb = document.getElementById('eeWriteFeedback');
+  const all = [w1,w2,w3].filter(w => w.length > 1);
+  const allEE = all.filter(w => eeWords.includes(w));
+  if (all.length === 3) {
+    if (allEE.length === 3) { fb.textContent = '🎉 All three words have the EE sound! Great job!'; fb.style.color = '#2E7D32'; }
+    else if (allEE.length > 0) { fb.textContent = `✅ ${allEE.length}/3 EE words correct! Check the others.`; fb.style.color = '#1565C0'; }
+    else { fb.textContent = '🤔 Try again — make sure the words have the EE sound!'; fb.style.color = '#C62828'; }
+  } else { fb.textContent = ''; }
+}
+function collectSticker(el) {
+  el.classList.toggle('stuck');
+  if (el.classList.contains('stuck')) speak('Great job!', 1);
+}
+function toggleStickerGrid(el) {
+  el.classList.toggle('stuck');
+  if (el.classList.contains('stuck')) speak('Excellent!', 1);
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 3: ORDER
+// ─────────────────────────────────────────────────────────
+let orderCount = 0;
+function clickOrder(el) {
+  if (el.classList.contains('placed')) { // undo
+    const badge = el.querySelector('.order-badge');
+    orderCount = parseInt(badge.textContent) - 1 || 0;
+    // reset all higher
+    document.querySelectorAll('#orderGame .order-item.placed').forEach(item => {
+      const b = item.querySelector('.order-badge');
+      if (parseInt(b.textContent) > orderCount) {
+        b.textContent = '?'; item.classList.remove('placed','selected-order','correct-order','wrong-order');
+      }
+    });
+    return;
+  }
+  orderCount++;
+  const badge = el.querySelector('.order-badge');
+  badge.textContent = orderCount;
+  el.classList.add('placed','selected-order');
+}
+function checkOrder() {
+  let correct = 0;
+  document.querySelectorAll('#orderGame .order-item').forEach(item => {
+    const badge = item.querySelector('.order-badge');
+    const placed = parseInt(badge.textContent);
+    const expected = parseInt(item.dataset.correct);
+    item.classList.remove('correct-order','wrong-order');
+    if (!isNaN(placed) && placed === expected) { item.classList.add('correct-order'); correct++; }
+    else if (!isNaN(placed)) { item.classList.add('wrong-order'); }
+  });
+  const fb = document.getElementById('orderFeedback');
+  if (correct === 6) { fb.textContent = '🎉 Perfect order! Well done!'; fb.style.color='#2E7D32'; speak('Perfect!'); }
+  else { fb.textContent = `${correct}/6 correct. Try again!`; fb.style.color='#C62828'; }
+}
+function resetOrder() {
+  orderCount = 0;
+  document.querySelectorAll('#orderGame .order-item').forEach(item => {
+    item.querySelector('.order-badge').textContent = '?';
+    item.classList.remove('placed','selected-order','correct-order','wrong-order');
+  });
+  document.getElementById('orderFeedback').textContent = '';
+}
+
+// PAGE 3: DRAW CANVAS
+let drawing = false, drawCtx, drawColor = '#333', drawSize = 3;
+window.addEventListener('load', () => {
+  const c = document.getElementById('drawCanvas');
+  if (!c) return;
+  drawCtx = c.getContext('2d');
+  drawCtx.lineCap = 'round';
+  c.addEventListener('mousedown', e => { drawing = true; drawCtx.beginPath(); drawCtx.moveTo(...pos(e,c)); });
+  c.addEventListener('mousemove', e => { if (!drawing) return; drawCtx.strokeStyle = drawColor; drawCtx.lineWidth = drawSize; drawCtx.lineTo(...pos(e,c)); drawCtx.stroke(); });
+  c.addEventListener('mouseup', () => drawing = false);
+  c.addEventListener('mouseleave', () => drawing = false);
+  c.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; drawCtx.beginPath(); drawCtx.moveTo(...pos(e.touches[0],c)); }, {passive:false});
+  c.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; drawCtx.strokeStyle = drawColor; drawCtx.lineWidth = drawSize; drawCtx.lineTo(...pos(e.touches[0],c)); drawCtx.stroke(); }, {passive:false});
+  c.addEventListener('touchend', () => drawing = false);
+  document.getElementById('brushSize').addEventListener('input', e => drawSize = +e.target.value);
+});
+function pos(e, c) {
+  const r = c.getBoundingClientRect();
+  return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height];
+}
+function setColor(el) {
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active-color'));
+  el.classList.add('active-color');
+  drawColor = el.dataset.color;
+}
+function clearDraw() {
+  if (drawCtx) drawCtx.clearRect(0, 0, 600, 180);
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 4: INTERACTIVE CLOCKS
+// ─────────────────────────────────────────────────────────
+const clockTimes = [
+  [{h:3,m:0},{h:6,m:0},{h:9,m:0},{h:12,m:0},{h:1,m:30},{h:4,m:30}],
+  [{h:7,m:0},{h:8,m:0},{h:10,m:0},{h:11,m:30},{h:5,m:0},{h:2,m:15}],
+  [{h:2,m:30},{h:3,m:0},{h:6,m:30},{h:9,m:15},{h:11,m:0},{h:4,m:0}]
+];
+const clockIdx = [0,0,0];
+const clockLabels = [
+  ['three o\'clock','six o\'clock','nine o\'clock','twelve o\'clock','one thirty','four thirty'],
+  ['seven o\'clock','eight o\'clock','ten o\'clock','eleven thirty','five o\'clock','two fifteen'],
+  ['two thirty','three o\'clock','six thirty','nine fifteen','eleven o\'clock','four o\'clock']
+];
+const bubbleClasses = ['by','bp','bb'];
+
+function cycleTime(n) {
+  clockIdx[n-1] = (clockIdx[n-1]+1) % clockTimes[n-1].length;
+  const {h,m} = clockTimes[n-1][clockIdx[n-1]];
+  setClockHands(n, h, m);
+  const lbl = document.getElementById('clockLabel'+n);
+  lbl.textContent = "It's " + clockLabels[n-1][clockIdx[n-1]] + '.';
+  speak("It's " + clockLabels[n-1][clockIdx[n-1]]);
+}
+
+function setClockHands(n, h, m) {
+  const cx = 50, cy = 50, r = 28, mr = 30;
+  const mAngle = (m/60)*360 - 90;
+  const hAngle = ((h%12)/12)*360 + (m/60)*30 - 90;
+  const toXY = (angle, len) => [cx + Math.cos(angle*Math.PI/180)*len, cy + Math.sin(angle*Math.PI/180)*len];
+  const [hx,hy] = toXY(hAngle, r);
+  const [mx,my] = toXY(mAngle, mr);
+  document.getElementById('hhand'+n).setAttribute('x2', hx);
+  document.getElementById('hhand'+n).setAttribute('y2', hy);
+  document.getElementById('mhand'+n).setAttribute('x2', mx);
+  document.getElementById('mhand'+n).setAttribute('y2', my);
+}
+
+function checkDrawClocks() {
+  const correct = [{id:'dc1',ans:['5:00','5']},{id:'dc2',ans:['9:30']},{id:'dc3',ans:['11:00','11']}];
+  let score = 0;
+  correct.forEach(({id,ans}) => {
+    const el = document.getElementById(id);
+    const val = el.value.trim().toLowerCase().replace(/\s/g,'');
+    el.classList.remove('correct','wrong');
+    if (ans.some(a => a.replace(/\s/g,'') === val)) { el.classList.add('correct'); score++; }
+    else if (val) { el.classList.add('wrong'); }
+  });
+  const fb = document.getElementById('drawClockFeedback');
+  if (score===3) { fb.textContent='🎉 All correct! You can read clocks!'; fb.style.color='#2E7D32'; speak('All correct!'); }
+  else { fb.textContent=`${score}/3 correct. Check the hands again!`; fb.style.color='#C62828'; }
+}
+function resetDrawClocks() {
+  ['dc1','dc2','dc3'].forEach(id => { const e=document.getElementById(id); e.value=''; e.classList.remove('correct','wrong'); });
+  document.getElementById('drawClockFeedback').textContent='';
+}
+
+// PAGE 4: BINGO
+function markBingo(el) {
+  if (el.classList.contains('bingo-free')) return;
+  el.classList.toggle('marked');
+  checkBingo();
+}
+function checkBingo() {
+  const cells = [...document.querySelectorAll('#bingoGrid .bingo-cell')];
+  const g = cells.map(c => c.classList.contains('marked')||c.classList.contains('bingo-free'));
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for (const line of wins) {
+    if (line.every(i=>g[i])) {
+      line.forEach(i=>cells[i].classList.add('bingo-win'));
+      speak('Bingo! You win! Amazing!');
+      return;
+    }
+  }
+}
+function resetBingo() {
+  document.querySelectorAll('#bingoGrid .bingo-cell').forEach(c => c.classList.remove('marked','bingo-win'));
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 5: GRAMMAR
+// ─────────────────────────────────────────────────────────
+function speakMyAnswers() {
+  const t1 = document.getElementById('gr1').value || 'blank';
+  const t2 = document.getElementById('gr2').value || 'blank';
+  const t3 = document.getElementById('gr3').value || 'blank';
+  const u = new SpeechSynthesisUtterance(`I get up at ${t1}. I take a shower at ${t2}. I go to school at ${t3}.`);
+  u.lang='en-US'; u.rate=0.8;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+function checkNeg() {
+  const ans = [
+    {id:'neg1', correct:"don't watch tv"},
+    {id:'neg2', correct:"don't run fast"},
+    {id:'neg3', correct:"don't go to sleep"}
+  ];
+  let score = 0;
+  ans.forEach(({id,correct}) => {
+    const el = document.getElementById(id);
+    const val = el.value.trim().toLowerCase().replace(/[!.]/g,'');
+    el.classList.remove('correct','wrong');
+    if (val === correct) { el.classList.add('correct'); score++; }
+    else if (val) { el.classList.add('wrong'); }
+  });
+  const fb = document.getElementById('negFeedback');
+  if (score===3) { fb.textContent="🎉 Perfect! Don't forget the apostrophe!"; fb.style.color='#2E7D32'; speak('Perfect!'); }
+  else { fb.textContent=`${score}/3 correct. Remember: Don't + verb!`; fb.style.color='#C62828'; }
+}
+function resetNeg() {
+  ['neg1','neg2','neg3'].forEach(id => { const e=document.getElementById(id); e.value=''; e.classList.remove('correct','wrong'); });
+  document.getElementById('negFeedback').textContent='';
+}
+
+function rateStar(n) {
+  const msgs = ['','Keep trying! 💪','Good job! 👍','Well done! 👏','Excellent! 🌟','Perfect! 🏆'];
+  document.querySelectorAll('#myStars .star').forEach((s,i) => s.textContent = i<n ? '🌟' : '⭐');
+  const msg = document.getElementById('starMsg');
+  msg.textContent = msgs[n];
+  speak(msgs[n].replace(/[💪👍👏🌟🏆]/g,''), 1);
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE 6: MATH + FINAL TEST
+// ─────────────────────────────────────────────────────────
+function checkMath() {
+  const val = document.getElementById('mathAns').value.trim().toLowerCase().replace(/\s/g,'');
+  const fb = document.getElementById('mathFeedback');
+  if (['9:00','9','9:00am','9am'].includes(val)) {
+    fb.textContent = '🎉 Correct! 7 + 2 = 9:00 AM in Brazil!'; fb.style.color='#2E7D32'; speak('Correct! Nine AM!');
+  } else if (val) {
+    fb.textContent = '🤔 Not quite. Hint: 7 + 2 = ?'; fb.style.color='#C62828';
+  }
+}
+
+function toggleTestEE(el) {
+  el.classList.toggle('selected-match');
+  if (el.classList.contains('selected-match')) { el.style.border='3px solid #9B59B6'; el.style.background='#E8EAF6'; }
+  else { el.style.border='2.5px solid rgba(0,0,0,.1)'; el.style.background = el.dataset.ee==='true' ? '#E3F2FD' : '#FFF9C4'; }
+}
+
+function checkFinalTest() {
+  let score = 0;
+
+  // A: vocab
+  const vocabAns = [{id:'t1',a:'shower'},{id:'t2',a:'school'},{id:'t3',a:'late'}];
+  vocabAns.forEach(({id,a}) => {
+    const el = document.getElementById(id); el.classList.remove('correct','wrong');
+    if (el.value.trim().toLowerCase()===a) { el.classList.add('correct'); score++; }
+    else if (el.value.trim()) el.classList.add('wrong');
+  });
+
+  // B: EE (check selections)
+  const testEEItems = document.querySelectorAll('#testEE .drag-item');
+  let eeCorrect = true;
+  testEEItems.forEach(el => {
+    const shouldSelect = el.dataset.ee === 'true';
+    const isSelected = el.classList.contains('selected-match');
+    el.style.border = '';
+    if (shouldSelect && isSelected) { el.style.background='#A5D6A7'; el.style.border='2.5px solid #2E7D32'; score += 0.34; }
+    else if (!shouldSelect && !isSelected) { el.style.background='#FFF9C4'; }
+    else { eeCorrect = false; el.style.background = shouldSelect ? '#FFCDD2' : '#FFCDD2'; el.style.border='2.5px solid #E74C3C'; }
+  });
+  if (eeCorrect) score += 0.02; // round up 3*0.34
+
+  // C: grammar
+  const gramAns = [{id:'t4',a:'what time'},{id:'t5',a:'at'},{id:'t6',a:"don't"}];
+  gramAns.forEach(({id,a}) => {
+    const el = document.getElementById(id); el.classList.remove('correct','wrong');
+    if (el.value.trim().toLowerCase().replace(/[!?.,]/g,'')===a) { el.classList.add('correct'); score++; }
+    else if (el.value.trim()) el.classList.add('wrong');
+  });
+
+  const finalScore = Math.round(Math.min(score, 9));
+  document.getElementById('finalScoreNum').textContent = finalScore;
+  const fb = document.getElementById('finalFeedback');
+  if (finalScore >= 8) { fb.textContent='🏆 Outstanding! You\'re a superstar!'; fb.style.color='#2E7D32'; speak('Outstanding! You are a superstar!'); }
+  else if (finalScore >= 5) { fb.textContent='👍 Good work! Review the ones in red.'; fb.style.color='#1565C0'; }
+  else { fb.textContent='💪 Keep practising! You can do it!'; fb.style.color='#C62828'; }
+}
+
+function resetFinalTest() {
+  ['t1','t2','t3','t4','t5','t6'].forEach(id => {
+    const el = document.getElementById(id); if (el) { el.value=''; el.classList.remove('correct','wrong'); }
+  });
+  document.querySelectorAll('#testEE .drag-item').forEach(el => {
+    el.classList.remove('selected-match'); el.style.border='2.5px solid rgba(0,0,0,.1)';
+    el.style.background = el.dataset.ee==='true' ? '#E3F2FD' : '#FFF9C4';
+  });
+  document.getElementById('finalScoreNum').textContent = '--';
+  document.getElementById('finalFeedback').textContent = '';
+  document.getElementById('mathAns').value = '';
+  document.getElementById('mathFeedback').textContent = '';
+}
+
+// ─────────────────────────────────────────────────────────
+// NAV SMOOTH SCROLL
+// ─────────────────────────────────────────────────────────
+document.querySelectorAll('.nav-bar a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
